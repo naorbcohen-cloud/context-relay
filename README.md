@@ -2,11 +2,13 @@
 
 <div dir="rtl">
 
-כלי חינמי ל-Claude. במקום להמשיך שיחה אחת בלי סוף, סוגרים אותה, ושיחה חדשה ממשיכה עם מה שהמשימה צריכה בלבד.
+Claude שוכח הכול כשפותחים שיחה חדשה. התוסף הזה נותן לו **פנקס**: הוא רושם בו לבד איפה עצרתם, ובשיחה הבאה ממשיך משם.
+
+חינם, בלי פקודות לזכור.
 
 ## התקנה ב-Claude Code
 
-מריצים במסוף, ואז פותחים שיחה חדשה:
+מדביקים במסוף, פעם אחת:
 
 </div>
 
@@ -17,25 +19,32 @@ claude plugin install context-relay@context-relay-marketplace
 
 <div dir="rtl">
 
-## התקנה ב-Claude הרגיל
-
-באתר או באפליקציה למחשב: Plugins, אחר כך Add, אחר כך Add marketplace, ומדביקים את כתובת המאגר הזה. אחר כך מוסיפים את context-relay.
-
 ## שימוש
+
+1. פותחים שיחה חדשה ועובדים כרגיל.
+2. כש-Claude אומר שאפשר לפתוח שיחה חדשה, פותחים אחת באותו פרויקט.
+3. כותבים: **תמשיך**.
+
+## ב-Claude הרגיל
+
+שם אין פנקס אוטומטי. באתר או באפליקציה למחשב נכנסים ל-Plugins, אחר כך Add, אחר כך Add marketplace, ומדביקים את כתובת הדף הזה. בסוף שיחה ארוכה כותבים "תכתוב תקציר לשיחה חדשה", ומדביקים אותו בשיחה הבאה.
 
 </div>
 
-| Where | Command | When |
-|---|---|---|
-| Claude Code | `/context-relay:ctx-init` | Once per project |
-| Claude Code | `/context-relay:ctx-handoff <next task>` | End of a conversation |
-| Claude Code | `/context-relay:ctx-start <task>` | Start of a new one |
-| Regular chat | "Write a handoff for a new chat" | End of a long chat |
-
 ## English
 
-A free tool for Claude. Instead of one endless conversation, close it and let a new one continue with only the context its task needs. Install with the two commands above, or in Claude on web or desktop through Plugins > Add > Add marketplace.
+Claude forgets everything when you open a new conversation. This free plugin gives it a **notebook**: it writes down where you stopped, and the next conversation continues from there.
 
-In a project it creates a `.context/` folder and adds a short block to `CLAUDE.md`. It contains Markdown instructions only: no hooks and no scripts. The size limits are instructions to Claude, not hard blocks.
+1. Install with the two commands above, once.
+2. Open a new conversation and work as usual.
+3. When Claude says you can open a new conversation, open one in the same project and write "continue".
 
-Do not put passwords or private data in `.context/`, especially in a public repository.
+In regular Claude there is no automatic notebook. Add this page's address through Plugins > Add > Add marketplace, then ask for "a handoff for a new chat" at the end of a long chat.
+
+### Good to know
+
+- The notebook is the file `.context/STATE.md` in your project. You can read, edit or delete it.
+- When a conversation starts, the plugin shows Claude one short text file with these instructions. The plugin itself sends nothing anywhere.
+- These are instructions, so Claude can sometimes forget to update. Write "save where we are".
+- Do not keep passwords in the notebook, especially in a public repository.
+- Optional commands for large projects: `/context-relay:ctx-init`, `/context-relay:ctx-handoff`, `/context-relay:ctx-start`.
