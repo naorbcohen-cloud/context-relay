@@ -1,0 +1,7 @@
+{
+  "name": "context-relay",
+  "version": "1.0.0",
+  "description": "Save project state, brief the next conversation, and start it without rereading everything",
+  "author": { "name": "Naor Cohen" },
+  "license": "MIT"
+}
