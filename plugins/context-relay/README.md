@@ -1,10 +1,7 @@
 # Context Relay
 
-Moves work between Claude conversations with only the context the next task needs.
+Gives Claude a short project notebook that it keeps by itself, so a new conversation continues where the last one stopped. Install it, work as usual, and write "continue" in the next conversation.
 
-- `ctx-init`: set up a `.context/` folder in a project, once
-- `ctx-handoff`: save the state and write a brief for the next conversation
-- `ctx-start`: start a task from a brief, reading only the files it names
-- `ctx-chat`: write or continue from a brief in a regular chat, without project files
+A hook loads `hooks/notebook.md` when a conversation starts. The notebook is `.context/STATE.md` in your project.
 
-Markdown instructions only: no hooks, scripts or accounts needed. Never store passwords in `.context/`.
+Optional skills: `ctx-init`, `ctx-handoff` and `ctx-start` for large projects, and `ctx-chat` for regular chats. Never store passwords in `.context/`.
