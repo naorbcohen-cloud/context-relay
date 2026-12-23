@@ -1,7 +1,9 @@
 {
   "name": "context-relay",
-  "version": "1.0.0",
-  "description": "Save project state, brief the next conversation, and start it without rereading everything",
-  "author": { "name": "Naor Cohen" },
+  "version": "1.1.0",
+  "description": "Claude keeps a short project notebook by itself, so a new conversation continues where the last one stopped",
+  "author": {
+    "name": "Naor Cohen"
+  },
   "license": "MIT"
 }
