@@ -1,0 +1,12 @@
+{
+  "name": "context-relay-marketplace",
+  "description": "Move work between Claude conversations with sufficient context, no more and no less",
+  "owner": { "name": "Naor Cohen" },
+  "plugins": [
+    {
+      "name": "context-relay",
+      "source": "./plugins/context-relay",
+      "description": "Save project state, brief the next conversation, and start it without rereading everything"
+    }
+  ]
+}
